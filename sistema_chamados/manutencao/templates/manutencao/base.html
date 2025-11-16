@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sistema de Chamados{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background-color: #f4f4f4; padding: 10px; margin-bottom: 20px; text-align: center; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+        .message.success { color: green; font-weight: bold; }
+        .message.info { color: blue; font-weight: bold; }
+        .status-aberto { color: red; font-weight: bold; }
+        .status-andamento { color: orange; font-weight: bold; }
+        .status-concluido { color: green; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Sistema de Chamados da Unidade</h1>
+        <div class="nav">
+            <a href="{% url 'lista_chamados' %}">Ver Todos os Chamados</a>
+            <a href="{% url 'criar_chamado' %}">Abrir Novo Chamado</a>
+        </div>
+    </div>
+    
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

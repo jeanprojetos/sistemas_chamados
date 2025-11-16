@@ -1,0 +1,35 @@
+{% extends "manutencao/base.html" %}
+
+{% block title %}Detalhe do Chamado #{{ chamado.pk }}{% endblock %}
+
+{% block content %}
+    <h2>Detalhes do Chamado #{{ chamado.pk }}</h2>
+
+    <h3>📝 Informações do Solicitante</h3>
+    <ul>
+        <li>**Título:** {{ chamado.titulo }}</li>
+        <li>**Solicitante:** {{ chamado.solicitante }}</li>
+        <li>**Setor Alvo:** {{ chamado.get_setor_alvo_display }}</li>
+        <li>**Data de Abertura:** {{ chamado.data_abertura|date:"d/m/Y H:i" }}</li>
+    </ul>
+
+    <h3>📄 Descrição do Problema</h3>
+    <p>{{ chamado.descricao|linebreaks }}</p>
+
+    <hr>
+    
+    <h3>⚙️ Atualização pela Equipe de Manutenção</h3>
+    <p>Status Atual: <strong class="status-{{ chamado.status|lower }}">{{ chamado.get_status_display }}</strong></p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ update_form.as_p }}
+        <button type="submit">Salvar Atualização de Status</button>
+    </form>
+    
+    {% if chamado.observacoes_tecnicas %}
+    <h4>Observações Registradas:</h4>
+    <p>{{ chamado.observacoes_tecnicas|linebreaks }}</p>
+    {% endif %}
+    
+{% endblock %}

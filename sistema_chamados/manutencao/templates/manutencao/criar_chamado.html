@@ -1,0 +1,13 @@
+{% extends "manutencao/base.html" %}
+
+{% block title %}Abrir Novo Chamado{% endblock %}
+
+{% block content %}
+    <h2>✏️ Registrar Novo Chamado</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Registrar Chamado</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "manutencao/base.html" %}
+
+{% block title %}Lista de Chamados{% endblock %}
+
+{% block content %}
+    <h2>📋 Lista de Chamados Abertos/Em Andamento</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Solicitante</th>
+                <th>Setor Alvo</th>
+                <th>Status</th>
+                <th>Abertura</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for chamado in chamados %}
+                <tr>
+                    <td>#{{ chamado.pk }}</td>
+                    <td>{{ chamado.titulo }}</td>
+                    <td>{{ chamado.solicitante }}</td>
+                    <td>{{ chamado.get_setor_alvo_display }}</td>
+                    <td class="status-{{ chamado.status|lower }}">
+                        {{ chamado.get_status_display }}
+                    </td>
+                    <td>{{ chamado.data_abertura|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <a href="{% url 'detalhe_e_atualizacao' chamado.pk %}">Ver Detalhes / Atualizar</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7">Nenhum chamado registrado.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
